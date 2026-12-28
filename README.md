@@ -1,7 +1,7 @@
-# Garland Stream Overlay Pack
+# Xgo Stream Overlay Pack
 
 **Price: US$49 one-off**
-**By Joel Garland — Garland AI**
+**By Joel Garland — Xgo AI**
 **Version: 1.3.2**
 
 ## What it is
@@ -50,14 +50,14 @@ A single-file HTML demo (`overlays.html`) of Aussie-themed stream overlays, aler
 - Colours and layouts are a starting point — check your platform's own panel, overlay and community rules before going live, and test everything in your streaming software first.
 - No guarantee of followers, subscribers, donations, income or results. This kit is for your own channel use. You may use the design on your own channel, but do not resell the pack itself as your own work.
 
-## How Garland compares with the big platforms — honestly
+## How Xgo compares with the big platforms — honestly
 
 - **Simple:** a single HTML file a buyer can read, edit and open on their own computer. No hidden service, no black box, no install.
 - **Offline demo, no subscription:** the demo runs with no account, no API key and no internet connection. One-off price, no monthly fee.
 - **Yours to keep:** the file is the buyer's to use and change. No account to be locked out of.
 - **Honest limits, in writing:** this README says what it does not do.
 
-We do **not** claim to outperform Streamlabs, StreamElements, OBS, Twitch, YouTube, Kick or any big platform on capability, speed or scale. They are far bigger systems, built by far bigger teams, and only they (with your own account) can fire real alerts. Garland wins on being small, simple, readable, cheap, and yours.
+We do **not** claim to outperform Streamlabs, StreamElements, OBS, Twitch, YouTube, Kick or any big platform on capability, speed or scale. They are far bigger systems, built by far bigger teams, and only they (with your own account) can fire real alerts. Xgo wins on being small, simple, readable, cheap, and yours.
 
 ## Google Gemini (1.3.2)
 
@@ -70,7 +70,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 
 **What this product does with it:** Optional upgrade: ask Gemini to draft alert messages or channel-panel wording for your stream. The overlays themselves still run fully offline in the browser.
 
-**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Garland offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
+**Honest limits:** This product does not beat Gemini on raw capability, model size, or scale — Gemini is Google's model, and this starter simply gives you a simple way to use it. Gemini needs internet, your own key, and Google's usage terms (which may include charges). The product still works fully offline without Gemini. Gemini can get things wrong, so check its answers before acting on them. What Xgo offers instead is honest and simple: a one-off price, no subscription, no account needed, and a starter made to help people.
 
 ## Version notes
 
@@ -107,7 +107,7 @@ No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro.
 - **Smaller, neater font:** 18px body text, 26px headings, with big tappable buttons kept.
 - **Separate pages, like a real app:** Home, main pages, and Help are separate screens — only one shows at a time. A bottom navigation bar moves between them, and every page has a "Back to Home" button.
 - **More user friendly:** clear labels, helpful hints on every page, confirmation messages when you tap a button, and a Help page in every app.
-- **More professional:** polished header with the Garland brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Garland apps.
+- **More professional:** polished header with the Xgo brand and a v1.2.0 version badge, card layouts with rounded corners and shadows, colour gradients, and one consistent theme across all Xgo apps.
 - **Fast:** no external requests, no delays, instant replies.
 
 ## Separate pages — how to use them
@@ -124,7 +124,7 @@ Tap the bar at the bottom to move between pages. Only one page shows at a time, 
 - **Editable** — it is one file you can change to suit the person using it.
 
 It does **not** beat big platforms on catalogue, scale, live network, or raw capability. A big platform has more content, more users, and live services this app does not have. This app wins on being simple, cheap, offline, and easy to use — and on being honest about what it does and does not do.
-- **v1.2.0** — Smaller font (18px body, 26px headings), separate pages with bottom navigation, Back buttons and a Help page, polished header with version badge, Why Garland card, and every button re-tested.
+- **v1.2.0** — Smaller font (18px body, 26px headings), separate pages with bottom navigation, Back buttons and a Help page, polished header with version badge, Why Xgo card, and every button re-tested.
 
 **API-ready — works offline as a demo now, connect your own API key to go live.** See `API.md` for the correct API, endpoint, and what you need to supply. No keys are included.
 
@@ -134,3 +134,11 @@ It does **not** beat big platforms on catalogue, scale, live network, or raw cap
 - Checked for outside requests: no `http://`, `https://`, `<link>`, `<img src>`, `fetch`, or `XMLHttpRequest` in the file — passed.
 - Checked the visible screen text contains no "demo" wording — passed.
 - Config checked: valid JSON, version 1.3.0, no real keys (all API tokens empty); API base URLs match API.md.
+
+
+## New specifications v1000.0 (28 Dec 2026)
+- Phone-first responsive, dark terminal professional, left-hand scrolling icon rail, every button works.
+- Honest demo/starter limits stated in-app; local/offline-first and privacy where relevant.
+- How to use: open the main HTML file, use the left rail to jump to top / specifications / limits, follow the in-app steps.
+- Guide picture (`guide.png`) and promo video (`promo.mp4`) live in the GitHub package where published.
+- © Joel Garland / Xgo — All Rights Reserved. Ask first before coding: open an issue, pull request only, at least 1 approval, moelzy merges.

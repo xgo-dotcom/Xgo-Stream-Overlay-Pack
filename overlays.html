@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garland Stream Overlay Pack — Aussie Overlays v1.3.2</title>
-<!-- Garland Stream Overlay Pack v1.3.2 — No platform connection, no external requests, works offline. See README.md for honest limits. -->
+<title>Xgo Stream Overlay Pack — Aussie Overlays v1.3.2</title>
+<!-- Xgo Stream Overlay Pack v1.3.2 — No platform connection, no external requests, works offline. See README.md for honest limits. -->
 <style>
   :root{
     --green:#0f766e; --green-dark:#14365d; --gold:#f5b301; --gold-dark:#d9a400;
@@ -91,9 +91,9 @@
 </style>
 </head>
 <body>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Stream Overlay Pack</span><span class="version-badge">v1.3.2</span><button type="button" class="settings-btn" onclick="showAppPage('settings')" aria-label="Settings and privacy">&#9881;&#65038; Settings</button></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Stream Overlay Pack</span><span class="version-badge">v1.3.2</span><button type="button" class="settings-btn" onclick="showAppPage('settings')" aria-label="Settings and privacy">&#9881;&#65038; Settings</button></div>
 <header>
-  <h1>&#127462;&#127482; Garland Stream Overlay Pack</h1>
+  <h1>&#127462;&#127482; Xgo Stream Overlay Pack</h1>
   <p>Aussie-themed overlays, alerts &amp; panels for Twitch / YouTube / Kick</p>
   <span class="badge">v1.3.2 &middot; Works offline &middot; No account needed</span>
 </header>
@@ -103,7 +103,7 @@
     <h2 style="margin-top:0">1 &middot; Your channel</h2>
     <p class="hint">Edit these and the preview below updates instantly. Nothing is sent anywhere — it all stays in this page.</p>
     <label for="channelName">Channel / streamer name</label>
-    <input type="text" id="channelName" value="Garland Streams" maxlength="40">
+    <input type="text" id="channelName" value="Xgo Streams" maxlength="40">
     <label for="streamTitle">Stream title</label>
     <input type="text" id="streamTitle" value="Chillin' in Coolum — games, yarns &amp; good vibes" maxlength="80">
     <label for="themePick">Overlay theme</label>
@@ -115,7 +115,7 @@
     <p><span class="swatch" style="background:#00703c"></span> Green <span class="swatch" style="background:#ffcd00"></span> Gold &nbsp; <span id="themeNote">Aussie Green &amp; Gold selected.</span></p>
   </div>
 
-  <div class="why-card"><h3>Why Garland?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul></div></div>
+  <div class="why-card"><h3>Why Xgo?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul></div></div>
 <div class="app-page" id="page-preview"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Preview page. Tap a button below — every button works straight away.</p><h2>2 &middot; Live preview</h2>
   <p>Pick a screen, then fire a preview alert to see how it looks on stream. Every button works instantly.</p>
   <div class="row" role="group" aria-label="Screen picker">
@@ -126,7 +126,7 @@
   </div>
 
   <div class="stage" id="stage" style="margin-top:16px">
-    <div class="topbar"><span id="topChannel">Garland Streams</span><span class="gold">&#127462;&#127482; PREVIEW</span></div>
+    <div class="topbar"><span id="topChannel">Xgo Streams</span><span class="gold">&#127462;&#127482; PREVIEW</span></div>
 
     <div class="stage-screen" id="screen-live">
       <div class="stars">&#9733; &#9733; &#9733;</div>
@@ -136,7 +136,7 @@
     <div class="stage-screen" id="screen-starting" style="display:none">
       <div class="stars">&#9733; &#9733; &#9733;</div>
       <h2>Starting Soon</h2>
-      <p>Grab a cuppa — <span class="streamName">Garland Streams</span> will be live shortly.</p>
+      <p>Grab a cuppa — <span class="streamName">Xgo Streams</span> will be live shortly.</p>
     </div>
     <div class="stage-screen" id="screen-brb" style="display:none">
       <div class="stars">&#9733; &#9733; &#9733;</div>
@@ -146,7 +146,7 @@
     <div class="stage-screen" id="screen-ending" style="display:none">
       <div class="stars">&#9733; &#9733; &#9733;</div>
       <h2>Thanks for watching!</h2>
-      <p>Follow <span class="streamName">Garland Streams</span> so you don't miss the next one.</p>
+      <p>Follow <span class="streamName">Xgo Streams</span> so you don't miss the next one.</p>
     </div>
 
     <div id="alertBox" role="status" aria-live="polite">
@@ -157,7 +157,7 @@
     </div>
 
     <div class="webcam" id="webcamBox">WEBCAM<br><span style="font-weight:normal;font-size:16px">Your camera goes here</span></div>
-    <div class="lower-third"><strong id="ltName">Garland Streams</strong><span id="ltTitle">Chillin' in Coolum — games, yarns &amp; good vibes</span></div>
+    <div class="lower-third"><strong id="ltName">Xgo Streams</strong><span id="ltTitle">Chillin' in Coolum — games, yarns &amp; good vibes</span></div>
   </div>
 
   </div>
@@ -185,7 +185,7 @@
     <div class="panel">
       <header><h3>&#128100; About</h3></header>
       <div class="body">
-        <textarea id="panelAbout" aria-label="About panel text">G'day! I'm Garland, streaming games and good yarns from the Sunshine Coast, Queensland. Chill vibes, fair play, everyone welcome.</textarea>
+        <textarea id="panelAbout" aria-label="About panel text">G'day! I'm Xgo, streaming games and good yarns from the Sunshine Coast, Queensland. Chill vibes, fair play, everyone welcome.</textarea>
         <p><button class="gold" onclick="copyPanel('panelAbout','copyAbout')">Copy About panel</button> <span class="copied" id="copyAbout"></span></p>
       </div>
     </div>
@@ -223,9 +223,9 @@ Discord: discord.gg/YourInvite</textarea>
     <p class="hint">No platform connection here — real alerts need your platform's own alert tool. Check your platform's own panel and overlay rules before going live.</p>
   </div>
 </div>
-<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Settings &amp; Privacy</h2><div class="card"><h3>Settings</h3><p><button id="settingsTextBtn" type="button">Text size: Normal</button></p><p><button id="settingsResetBtn" type="button" class="ghost">Reset channel details</button></p><p id="settingsMsg" role="status"></p><h3>Privacy</h3><p>No account, no sign-in, no tracking. Your channel details stay in this page and are not sent anywhere. This pack works fully offline.</p><p class="small">Version 1.3.2 — Garland Stream Overlay Pack</p></div></div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Settings &amp; Privacy</h2><div class="card"><h3>Settings</h3><p><button id="settingsTextBtn" type="button">Text size: Normal</button></p><p><button id="settingsResetBtn" type="button" class="ghost">Reset channel details</button></p><p id="settingsMsg" role="status"></p><h3>Privacy</h3><p>No account, no sign-in, no tracking. Your channel details stay in this page and are not sent anywhere. This pack works fully offline.</p><p class="small">Version 1.3.2 — Xgo Stream Overlay Pack</p></div></div>
 <div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap ← Back to Home on any page to come back here.</p><div class="card"><h3>How to use this app</h3><ul><li>Edit your channel name and title on the Home page — the preview updates instantly.</li><li>Pick a screen (LIVE, Starting Soon, Be Right Back, Ending) on the Preview page.</li><li>Fire a preview alert on the Alerts page to see how it looks.</li><li>Copy a panel on the Panels page, then paste it into your channel page.</li></ul><h3>Need help?</h3><p>Tap the buttons on each page — every button gives you an answer straight away. If something does not work, close the page and open it again.</p><p>Works offline. No account needed. Nothing is sent anywhere.</p><p><button type="button" class="gold" onclick="showAppPage('settings')">⚙️ Open Settings &amp; Privacy</button></p></div></div></main>
-<footer>Garland Stream Overlay Pack v1.3.2 &middot; By Joel Garland — Garland AI &middot; US$49 one-off</footer>
+<footer>Xgo Stream Overlay Pack v1.3.2 &middot; By Joel Garland — Xgo AI &middot; US$49 one-off</footer>
 
 <script>
 (function(){
@@ -240,7 +240,7 @@ Discord: discord.gg/YourInvite</textarea>
   var alertTimer = null;
   var screens = ["live","starting","brb","ending"];
 
-  function safeName(v){ v = (v||"").trim(); return v === "" ? "Garland Streams" : v; }
+  function safeName(v){ v = (v||"").trim(); return v === "" ? "Xgo Streams" : v; }
   function safeTitle(v){ v = (v||"").trim(); return v === "" ? "Chillin' in Coolum" : v; }
 
   function refreshNames(){
@@ -333,7 +333,7 @@ Discord: discord.gg/YourInvite</textarea>
   }); }
   var settingsResetBtn = document.getElementById("settingsResetBtn");
   if (settingsResetBtn) { settingsResetBtn.addEventListener("click", function () {
-    channelInput.value = "Garland Streams";
+    channelInput.value = "Xgo Streams";
     titleInput.value = "Chillin' in Coolum — games, yarns & good vibes";
     themePick.value = "green-gold";
     refreshNames(); applyTheme();
@@ -368,5 +368,10 @@ Discord: discord.gg/YourInvite</textarea>
   };
 })();
 </script>
+
+<!-- xgo-new-specs-v1000 -->
+<style>.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;background:#0b1220;border-right:1px solid #1e3a5f;display:flex;flex-direction:column;gap:8px;padding:10px 6px;overflow-y:auto;z-index:9999;box-sizing:border-box}.xgo-rail button{background:#12233d;color:#dbeafe;border:1px solid #2563eb;border-radius:10px;padding:9px 2px;font-size:15px;cursor:pointer}.xgo-rail button:focus{outline:2px solid #38bdf8}body{padding-left:58px!important;box-sizing:border-box}img,video{max-width:100%}@media(max-width:480px){.xgo-rail{width:46px}body{padding-left:52px!important}}</style>
+<nav class="xgo-rail" aria-label="Xgo navigation"><button title="Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂</button><button title="New specifications" onclick="document.getElementById('xgo-specs').scrollIntoView({behavior:'smooth'})">★</button><button title="Honest limits" onclick="document.getElementById('xgo-limits').scrollIntoView({behavior:'smooth'})">ⓘ</button><button title="Bottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓</button></nav>
+<section id="xgo-specs" style="margin:24px auto;max-width:860px;padding:18px;border:1px solid #2563eb;border-radius:14px;background:#0b1220;color:#e5eefc;font-family:system-ui"><h2>Xgo v1000.0 — New Specifications</h2><p>Phone-first, dark terminal, left icon rail, everything in line. Local/offline-first where relevant: your data stays on your device unless this app clearly links out to an official service.</p><h3 id="xgo-limits">Honest limits</h3><p>Demo/starter tool. It does not claim live tracking, real-money trading, real carriers, audited security, or replacing professional advice. Check important decisions with a qualified professional / official source.</p><p>© Joel Garland / Xgo — All Rights Reserved. Ask first before coding: open an issue, pull request only, at least 1 approval, moelzy merges.</p></section>
 </body>
 </html>

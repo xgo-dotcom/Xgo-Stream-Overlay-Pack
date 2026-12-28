@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xgo Stream Overlay Pack — Aussie Overlays v1.3.2</title>
+<!-- Xgo Stream Overlay Pack v1.3.2 — No platform connection, no external requests, works offline. See README.md for honest limits. -->
+<style>
+  :root{
+    --green:#0f766e; --green-dark:#14365d; --gold:#f5b301; --gold-dark:#d9a400;
+    --ov-green:#00703c; --ov-dark:#004d29; --ov-gold:#ffcd00;
+    --ink:#10231a; --paper:#eef6f6; --card:#ffffff; --line:#cfe3e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.5}
+  header{background:linear-gradient(135deg,var(--green-dark),var(--green) 60%,#128a7a);color:#fff;padding:28px 20px;text-align:center;border-bottom:6px solid var(--gold)}
+  header h1{margin:0;font-size:26px;letter-spacing:1px}
+  header p{margin:8px 0 0;font-size:18px;opacity:.95}
+  .badge{display:inline-block;background:var(--gold);color:var(--ink);font-weight:bold;border-radius:999px;padding:6px 16px;margin-top:14px;font-size:16px}
+  main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+  h2{font-size:22px;color:var(--green-dark);border-bottom:3px solid var(--gold);padding-bottom:8px;margin-top:44px}
+  h3{font-size:18px;color:var(--green-dark);margin:18px 0 8px}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  button{font-size:18px;font-weight:bold;padding:14px 22px;border-radius:10px;border:2px solid var(--green-dark);background:var(--green);color:#fff;cursor:pointer}
+  button:hover{background:var(--green-dark)}
+  button.gold{background:var(--gold);color:var(--ink);border-color:var(--gold-dark)}
+  button.gold:hover{background:var(--gold-dark)}
+  button.ghost{background:#fff;color:var(--green-dark)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  label{font-weight:bold;display:block;margin:12px 0 4px}
+  input[type=text],textarea,select{font-size:18px;padding:12px;border:2px solid var(--line);border-radius:8px;width:100%;max-width:520px}
+  textarea{min-height:90px}
+  .hint{color:#555;font-size:16px}
+  /* ---- Stream preview stage ---- */
+  .stage{position:relative;background:#0b1f14;border:4px solid var(--ov-gold);border-radius:14px;min-height:420px;overflow:hidden;color:#fff}
+  .stage-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .stage-screen h2{color:#fff;border:none;font-size:26px;margin:0}
+  .stage-screen p{font-size:18px;margin:10px 0 0}
+  .stars{font-size:24px;letter-spacing:6px;color:var(--ov-gold)}
+  .webcam{position:absolute;right:18px;bottom:18px;width:280px;height:158px;border:5px solid var(--ov-gold);border-radius:12px;background:linear-gradient(135deg,#14532d,#0a8a4a);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;text-align:center;padding:10px}
+  .lower-third{position:absolute;left:18px;bottom:18px;background:var(--ov-green);border-left:8px solid var(--ov-gold);border-radius:8px;padding:12px 20px;max-width:60%}
+  .lower-third strong{display:block;font-size:18px}
+  .lower-third span{font-size:18px;color:#ffe98a}
+  .topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:12px 18px;font-weight:bold;font-size:18px;background:rgba(0,0,0,.45)}
+  .topbar .gold{color:var(--ov-gold)}
+  /* ---- Alert ---- */
+  #alertBox{position:absolute;top:70px;left:50%;transform:translateX(-50%);min-width:340px;max-width:90%;background:var(--ov-gold);color:var(--ink);border:4px solid #fff;border-radius:14px;padding:20px 26px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);display:none;z-index:5}
+  #alertBox.show{display:block}
+  #alertBox .icon{font-size:26px}
+  #alertBox h3{margin:6px 0 2px;font-size:22px;color:var(--ink)}
+  #alertBox p{margin:0;font-size:18px}
+  #alertBox button{margin-top:12px;padding:8px 18px;font-size:16px}
+  /* ---- Panels ---- */
+  .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .panel{border:3px solid var(--ov-green);border-radius:12px;overflow:hidden;background:#fff}
+  .panel header{padding:14px 16px;background:var(--ov-green);color:#fff;border:none;text-align:left}
+  .panel header h3{color:#fff;margin:0;font-size:18px}
+  .panel .body{padding:16px}
+  .panel ul{margin:0;padding-left:22px}
+  .copied{color:var(--green);font-weight:bold}
+  .swatch{width:44px;height:44px;border-radius:10px;border:2px solid #999;display:inline-block;vertical-align:middle}
+  footer{text-align:center;color:#555;padding:24px;font-size:16px}
+  @media (max-width:640px){header h1{font-size:22px}.webcam{width:200px;height:112px;font-size:16px}.stage{min-height:360px}}
+
+  /* --- v1.3.2 app shell: separate pages, polished theme --- */
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  button { font-size: 18px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 15px; font-weight: 700; padding: 12px 4px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .card, .note, .message, .progress-box, .budget-box, .add-box, #quiz, #breatheBox { border-radius: 18px; box-shadow: 0 4px 14px rgba(20,54,93,.12); }
+  .app-header .settings-btn { margin-left: auto; background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 16px; font-weight: 700; padding: 8px 14px; min-height: 44px; border-radius: 12px; box-shadow: none; }
+
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Stream Overlay Pack</span><span class="version-badge">v1.3.2</span><button type="button" class="settings-btn" onclick="showAppPage('settings')" aria-label="Settings and privacy">&#9881;&#65038; Settings</button></div>
+<header>
+  <h1>&#127462;&#127482; Xgo Stream Overlay Pack</h1>
+  <p>Aussie-themed overlays, alerts &amp; panels for Twitch / YouTube / Kick</p>
+  <span class="badge">v1.3.2 &middot; Works offline &middot; No account needed</span>
+</header>
+
+<main><div class="app-page active" id="page-home">
+  <div class="card">
+    <h2 style="margin-top:0">1 &middot; Your channel</h2>
+    <p class="hint">Edit these and the preview below updates instantly. Nothing is sent anywhere — it all stays in this page.</p>
+    <label for="channelName">Channel / streamer name</label>
+    <input type="text" id="channelName" value="Xgo Streams" maxlength="40">
+    <label for="streamTitle">Stream title</label>
+    <input type="text" id="streamTitle" value="Chillin' in Coolum — games, yarns &amp; good vibes" maxlength="80">
+    <label for="themePick">Overlay theme</label>
+    <select id="themePick">
+      <option value="green-gold" selected>Aussie Green &amp; Gold (default)</option>
+      <option value="gold-green">Gold &amp; Green (gold-heavy)</option>
+      <option value="bush">Bush Green (deep green)</option>
+    </select>
+    <p><span class="swatch" style="background:#00703c"></span> Green <span class="swatch" style="background:#ffcd00"></span> Gold &nbsp; <span id="themeNote">Aussie Green &amp; Gold selected.</span></p>
+  </div>
+
+  <div class="why-card"><h3>Why Xgo?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul></div></div>
+<div class="app-page" id="page-preview"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Preview page. Tap a button below — every button works straight away.</p><h2>2 &middot; Live preview</h2>
+  <p>Pick a screen, then fire a preview alert to see how it looks on stream. Every button works instantly.</p>
+  <div class="row" role="group" aria-label="Screen picker">
+    <button id="btnLive" class="gold" onclick="showScreen('live')">LIVE</button>
+    <button id="btnStarting" onclick="showScreen('starting')">Starting Soon</button>
+    <button id="btnBrb" onclick="showScreen('brb')">Be Right Back</button>
+    <button id="btnEnding" onclick="showScreen('ending')">Ending / Thanks</button>
+  </div>
+
+  <div class="stage" id="stage" style="margin-top:16px">
+    <div class="topbar"><span id="topChannel">Xgo Streams</span><span class="gold">&#127462;&#127482; PREVIEW</span></div>
+
+    <div class="stage-screen" id="screen-live">
+      <div class="stars">&#9733; &#9733; &#9733;</div>
+      <h2 id="liveTitle">Chillin' in Coolum</h2>
+      <p>Gameplay goes here in your streaming software.<br>This preview shows where the overlays sit.</p>
+    </div>
+    <div class="stage-screen" id="screen-starting" style="display:none">
+      <div class="stars">&#9733; &#9733; &#9733;</div>
+      <h2>Starting Soon</h2>
+      <p>Grab a cuppa — <span class="streamName">Xgo Streams</span> will be live shortly.</p>
+    </div>
+    <div class="stage-screen" id="screen-brb" style="display:none">
+      <div class="stars">&#9733; &#9733; &#9733;</div>
+      <h2>Be Right Back</h2>
+      <p>Stretching the legs — back in a tick, mates.</p>
+    </div>
+    <div class="stage-screen" id="screen-ending" style="display:none">
+      <div class="stars">&#9733; &#9733; &#9733;</div>
+      <h2>Thanks for watching!</h2>
+      <p>Follow <span class="streamName">Xgo Streams</span> so you don't miss the next one.</p>
+    </div>
+
+    <div id="alertBox" role="status" aria-live="polite">
+      <div class="icon" id="alertIcon">&#127881;</div>
+      <h3 id="alertTitle">New Follower!</h3>
+      <p id="alertText">Alex just followed!</p>
+      <button onclick="hideAlert()">Dismiss</button>
+    </div>
+
+    <div class="webcam" id="webcamBox">WEBCAM<br><span style="font-weight:normal;font-size:16px">Your camera goes here</span></div>
+    <div class="lower-third"><strong id="ltName">Xgo Streams</strong><span id="ltTitle">Chillin' in Coolum — games, yarns &amp; good vibes</span></div>
+  </div>
+
+  </div>
+<div class="app-page" id="page-alerts"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Alerts page. Tap a button below — every button works straight away.</p><h2>3 &middot; Preview alerts</h2>
+  <p>Preview how alerts look on your stream. Change the name and amount below, then fire an alert — it appears on the Preview page.</p>
+  <div class="card">
+    <div class="row">
+      <button onclick="fireAlert('follower')">&#128075; New Follower</button>
+      <button onclick="fireAlert('subscriber')">&#11088; New Subscriber</button>
+      <button onclick="fireAlert('donation')">&#128176; Donation — $5</button>
+      <button onclick="fireAlert('raid')">&#128293; Raid — 42 Raiders</button>
+      <button class="ghost" onclick="hideAlert()">Clear Alert</button>
+    </div>
+    <p class="hint" id="alertLog">No alert fired yet. Click a button above to preview one.</p>
+    <label for="alertName">Name used in alerts</label>
+    <input type="text" id="alertName" value="Alex" maxlength="30">
+    <label for="donationAmount">Donation amount (AUD)</label>
+    <input type="text" id="donationAmount" value="5.00" maxlength="10">
+  </div>
+
+  </div>
+<div class="app-page" id="page-panels"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Panels page. Tap a button below — every button works straight away.</p><h2>4 &middot; Panels — About, Rules &amp; Socials</h2>
+  <p>Copy-paste panels for your channel page. Edit the text, then copy each panel with its button.</p>
+  <div class="panels">
+    <div class="panel">
+      <header><h3>&#128100; About</h3></header>
+      <div class="body">
+        <textarea id="panelAbout" aria-label="About panel text">G'day! I'm Xgo, streaming games and good yarns from the Sunshine Coast, Queensland. Chill vibes, fair play, everyone welcome.</textarea>
+        <p><button class="gold" onclick="copyPanel('panelAbout','copyAbout')">Copy About panel</button> <span class="copied" id="copyAbout"></span></p>
+      </div>
+    </div>
+    <div class="panel">
+      <header><h3>&#128203; Rules</h3></header>
+      <div class="body">
+        <textarea id="panelRules" aria-label="Rules panel text">1. Be kind — no abuse, no spam.
+2. No spoilers without warning.
+3. Keep it family-friendly-ish.
+4. Mods have the final say. Have fun!</textarea>
+        <p><button class="gold" onclick="copyPanel('panelRules','copyRules')">Copy Rules panel</button> <span class="copied" id="copyRules"></span></p>
+      </div>
+    </div>
+    <div class="panel">
+      <header><h3>&#128241; Socials</h3></header>
+      <div class="body">
+        <textarea id="panelSocials" aria-label="Socials panel text">YouTube: youtube.com/@YourChannel
+Twitch: twitch.tv/YourChannel
+Kick: kick.com/YourChannel
+Discord: discord.gg/YourInvite</textarea>
+        <p><button class="gold" onclick="copyPanel('panelSocials','copySocials')">Copy Socials panel</button> <span class="copied" id="copySocials"></span></p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+<div class="app-page" id="page-setup"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the How to use page. Tap a button below — every button works straight away.</p><h2>5 &middot; How to use this in your streaming software</h2>
+  <div class="card">
+    <ol>
+      <li><strong>Preview here first.</strong> Try every screen and alert in this file until you like the look.</li>
+      <li><strong>Recreate it in OBS / Streamlabs.</strong> This page is a design preview, not a file your streaming software can import. In OBS, add a Browser Source or image sources using these same colours: green <code>#00703C</code>, gold <code>#FFCD00</code>, dark green <code>#004D29</code>.</li>
+      <li><strong>Alerts:</strong> real alerts need your platform's own alert tool (e.g. Streamlabs or StreamElements) connected to your account. This pack does not connect to any platform and cannot fire real alerts.</li>
+      <li><strong>Panels:</strong> paste the copied panel text into your Twitch / YouTube / Kick channel panels.</li>
+    </ol>
+    <p class="hint">No platform connection here — real alerts need your platform's own alert tool. Check your platform's own panel and overlay rules before going live.</p>
+  </div>
+</div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Settings &amp; Privacy</h2><div class="card"><h3>Settings</h3><p><button id="settingsTextBtn" type="button">Text size: Normal</button></p><p><button id="settingsResetBtn" type="button" class="ghost">Reset channel details</button></p><p id="settingsMsg" role="status"></p><h3>Privacy</h3><p>No account, no sign-in, no tracking. Your channel details stay in this page and are not sent anywhere. This pack works fully offline.</p><p class="small">Version 1.3.2 — Xgo Stream Overlay Pack</p></div></div>
+<div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><h2>Help</h2><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap ← Back to Home on any page to come back here.</p><div class="card"><h3>How to use this app</h3><ul><li>Edit your channel name and title on the Home page — the preview updates instantly.</li><li>Pick a screen (LIVE, Starting Soon, Be Right Back, Ending) on the Preview page.</li><li>Fire a preview alert on the Alerts page to see how it looks.</li><li>Copy a panel on the Panels page, then paste it into your channel page.</li></ul><h3>Need help?</h3><p>Tap the buttons on each page — every button gives you an answer straight away. If something does not work, close the page and open it again.</p><p>Works offline. No account needed. Nothing is sent anywhere.</p><p><button type="button" class="gold" onclick="showAppPage('settings')">⚙️ Open Settings &amp; Privacy</button></p></div></div></main>
+<footer>Xgo Stream Overlay Pack v1.3.2 &middot; By Joel Garland — Xgo AI &middot; US$49 one-off</footer>
+
+<script>
+(function(){
+  "use strict";
+  var channelInput = document.getElementById("channelName");
+  var titleInput = document.getElementById("streamTitle");
+  var themePick = document.getElementById("themePick");
+  var themeNote = document.getElementById("themeNote");
+  var stage = document.getElementById("stage");
+  var alertBox = document.getElementById("alertBox");
+  var alertLog = document.getElementById("alertLog");
+  var alertTimer = null;
+  var screens = ["live","starting","brb","ending"];
+
+  function safeName(v){ v = (v||"").trim(); return v === "" ? "Xgo Streams" : v; }
+  function safeTitle(v){ v = (v||"").trim(); return v === "" ? "Chillin' in Coolum" : v; }
+
+  function refreshNames(){
+    var name = safeName(channelInput.value);
+    var title = safeTitle(titleInput.value);
+    document.getElementById("topChannel").textContent = name;
+    document.getElementById("ltName").textContent = name;
+    document.getElementById("ltTitle").textContent = title;
+    document.getElementById("liveTitle").textContent = title.split(" — ")[0];
+    var spans = document.querySelectorAll(".streamName");
+    for (var i=0;i<spans.length;i++){ spans[i].textContent = name; }
+  }
+
+  function applyTheme(){
+    var t = themePick.value;
+    var root = document.documentElement;
+    if (t === "gold-green"){
+      root.style.setProperty("--ov-green","#8a6d00"); root.style.setProperty("--ov-dark","#5c4a00");
+      stage.style.borderColor = "#00703c";
+      themeNote.textContent = "Gold & Green selected — gold-heavy look.";
+    } else if (t === "bush"){
+      root.style.setProperty("--ov-green","#14532d"); root.style.setProperty("--ov-dark","#0b2e18");
+      stage.style.borderColor = "#ffcd00";
+      themeNote.textContent = "Bush Green selected — deep green look.";
+    } else {
+      root.style.setProperty("--ov-green","#00703c"); root.style.setProperty("--ov-dark","#004d29");
+      stage.style.borderColor = "#ffcd00";
+      themeNote.textContent = "Aussie Green & Gold selected.";
+    }
+  }
+
+  window.showScreen = function(which){
+    if (screens.indexOf(which) === -1) { which = "live"; }
+    for (var i=0;i<screens.length;i++){
+      document.getElementById("screen-"+screens[i]).style.display = (screens[i]===which) ? "flex" : "none";
+    }
+    var map = {live:"btnLive",starting:"btnStarting",brb:"btnBrb",ending:"btnEnding"};
+    for (var k in map){
+      document.getElementById(map[k]).className = (k===which) ? "gold" : "";
+    }
+  };
+
+  window.hideAlert = function(){
+    alertBox.classList.remove("show");
+    if (alertTimer){ clearTimeout(alertTimer); alertTimer = null; }
+  };
+
+  window.fireAlert = function(kind){
+    var demoName = (document.getElementById("alertName").value || "").trim() || "Alex";
+    var amount = (document.getElementById("donationAmount").value || "").trim() || "5.00";
+    var icon = "\uD83C\uDF89", title = "New Follower!", text = demoName + " just followed!";
+    if (kind === "subscriber"){ icon = "\u2B50"; title = "New Subscriber!"; text = demoName + " just subscribed — welcome to the crew!"; }
+    else if (kind === "donation"){ icon = "\uD83D\uDCB0"; title = "Donation — $" + amount + " AUD"; text = demoName + " donated $" + amount + " — thank you, legend!"; }
+    else if (kind === "raid"){ icon = "\uD83D\uDD25"; title = "Raid!"; text = demoName + " raided with 42 viewers — welcome, raiders!"; }
+    document.getElementById("alertIcon").textContent = icon;
+    document.getElementById("alertTitle").textContent = title;
+    document.getElementById("alertText").textContent = text;
+    alertBox.classList.add("show");
+    alertLog.textContent = "Last alert: " + title + " — " + text;
+    if (window.showAppPage) { window.showAppPage("preview"); }
+    if (alertTimer){ clearTimeout(alertTimer); }
+    alertTimer = setTimeout(window.hideAlert, 6000);
+  };
+
+  window.copyPanel = function(textareaId, msgId){
+    var ta = document.getElementById(textareaId);
+    var msg = document.getElementById(msgId);
+    function done(){ msg.textContent = "Copied!"; setTimeout(function(){ msg.textContent = ""; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+    } else {
+      ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      done();
+    }
+  };
+
+  channelInput.addEventListener("input", refreshNames);
+  titleInput.addEventListener("input", refreshNames);
+  themePick.addEventListener("change", applyTheme);
+  refreshNames();
+  applyTheme();
+  /* Settings page wiring */
+  var settingsTextBtn = document.getElementById("settingsTextBtn");
+  var largeText = false;
+  if (settingsTextBtn) { settingsTextBtn.addEventListener("click", function () {
+    largeText = !largeText;
+    document.body.style.fontSize = largeText ? "20px" : "18px";
+    settingsTextBtn.textContent = largeText ? "Text size: Larger" : "Text size: Normal";
+  }); }
+  var settingsResetBtn = document.getElementById("settingsResetBtn");
+  if (settingsResetBtn) { settingsResetBtn.addEventListener("click", function () {
+    channelInput.value = "Xgo Streams";
+    titleInput.value = "Chillin' in Coolum — games, yarns & good vibes";
+    themePick.value = "green-gold";
+    refreshNames(); applyTheme();
+    var m = document.getElementById("settingsMsg");
+    if (m) { m.textContent = "Channel details reset to the defaults."; }
+  }); }
+})();
+</script>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Home</button><button type="button" data-page="preview" class="" onclick="showAppPage('preview')">📺 Preview</button><button type="button" data-page="alerts" class="" onclick="showAppPage('alerts')">🔔 Alerts</button><button type="button" data-page="panels" class="" onclick="showAppPage('panels')">📋 Panels</button><button type="button" data-page="setup" class="" onclick="showAppPage('setup')">📖 How to use</button><button type="button" data-page="help" class="" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+<script>
+/* v1.3.2 app shell: separate pages */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+})();
+</script>
+
+<!-- xgo-new-specs-v1000 -->
+<style>.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;background:#0b1220;border-right:1px solid #1e3a5f;display:flex;flex-direction:column;gap:8px;padding:10px 6px;overflow-y:auto;z-index:9999;box-sizing:border-box}.xgo-rail button{background:#12233d;color:#dbeafe;border:1px solid #2563eb;border-radius:10px;padding:9px 2px;font-size:15px;cursor:pointer}.xgo-rail button:focus{outline:2px solid #38bdf8}body{padding-left:58px!important;box-sizing:border-box}img,video{max-width:100%}@media(max-width:480px){.xgo-rail{width:46px}body{padding-left:52px!important}}</style>
+<nav class="xgo-rail" aria-label="Xgo navigation"><button title="Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂</button><button title="New specifications" onclick="document.getElementById('xgo-specs').scrollIntoView({behavior:'smooth'})">★</button><button title="Honest limits" onclick="document.getElementById('xgo-limits').scrollIntoView({behavior:'smooth'})">ⓘ</button><button title="Bottom" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓</button></nav>
+<section id="xgo-specs" style="margin:24px auto;max-width:860px;padding:18px;border:1px solid #2563eb;border-radius:14px;background:#0b1220;color:#e5eefc;font-family:system-ui"><h2>Xgo v1000.0 — New Specifications</h2><p>Phone-first, dark terminal, left icon rail, everything in line. Local/offline-first where relevant: your data stays on your device unless this app clearly links out to an official service.</p><h3 id="xgo-limits">Honest limits</h3><p>Demo/starter tool. It does not claim live tracking, real-money trading, real carriers, audited security, or replacing professional advice. Check important decisions with a qualified professional / official source.</p><p>© Joel Garland / Xgo — All Rights Reserved. Ask first before coding: open an issue, pull request only, at least 1 approval, moelzy merges.</p></section>
+</body>
+</html>

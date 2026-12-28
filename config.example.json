@@ -7,7 +7,7 @@
     "twitch_helix_base_url": "https://api.twitch.tv/helix",
     "twitch_oauth_token": ""
   },
-  "channel_name": "Garland Streams",
+  "channel_name": "Xgo Streams",
   "colours": {
     "dark_green": "#004D29",
     "gold": "#FFCD00",
@@ -22,7 +22,7 @@
     "pro_model": "gemini-3-pro"
   },
   "panels": {
-    "about": "G'day! I'm Garland, streaming games and good yarns from the Sunshine Coast, Queensland. Chill vibes, fair play, everyone welcome.",
+    "about": "G'day! I'm Xgo, streaming games and good yarns from the Sunshine Coast, Queensland. Chill vibes, fair play, everyone welcome.",
     "rules": "1. Be kind \u2014 no abuse, no spam.\n2. No spoilers without warning.\n3. Keep it family-friendly-ish.\n4. Mods have the final say. Have fun!",
     "socials": "YouTube: youtube.com/@YourChannel\nTwitch: twitch.tv/YourChannel\nKick: kick.com/YourChannel\nDiscord: discord.gg/YourInvite"
   },
