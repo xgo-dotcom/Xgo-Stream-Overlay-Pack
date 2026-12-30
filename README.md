@@ -53,7 +53,7 @@ A single-file HTML demo (`overlays.html`) of Aussie-themed stream overlays, aler
 ## How Xgo compares with the big platforms — honestly
 
 - **Simple:** a single HTML file a buyer can read, edit and open on their own computer. No hidden service, no black box, no install.
-- **Offline demo, subscription only:** the demo runs with no account, no API key and no internet connection. One-off price, no monthly fee.
+- **Offline demo, subscription only:** the demo runs with no account, no API key and no internet connection. Subscription only — no one-off purchase; cancel any time through Stripe (or PayPal once live).
 - **Yours to keep:** the file is the buyer's to use and change. No account to be locked out of.
 - **Honest limits, in writing:** this README says what it does not do.
 
@@ -117,7 +117,7 @@ Tap the bar at the bottom to move between pages. Only one page shows at a time, 
 ## Why this app is better (honestly)
 
 - **Works offline** — no internet needed, nothing is sent anywhere.
-- **One-off price (US$49)** — subscription only, no account, no login.
+- **Subscription price (US$49 as listed)** — subscription only, no one-off purchase, no account or login needed for the demo.
 - **Simple** — big buttons, clear labels, plain words.
 - **Instant** — no waiting, no delays, every button answers straight away.
 - **Made to help people** — built for people who need a hand, not for ads or tracking.
@@ -151,3 +151,29 @@ It does **not** beat big platforms on catalogue, scale, live network, or raw cap
 - Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
 - PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
 
+
+## Testing
+
+With Node.js installed, run `node test.js` from this package folder. All checks should pass before any change is merged. Changes are ask-first and pull-request only, and only moelzy merges.
+
+## Add to your phone Home Screen
+
+Open this package's `index.html` in your phone browser, then use **Add to Home Screen** (iPhone Safari: Share button; Android Chrome: browser menu) to keep an Xgo shortcut with the rest of your apps. This is a browser shortcut, not an App Store or Google Play install: it opens the same page, needs the file or hosted page to stay where it is, and does not change the honest demo/starter limits above. It never asks for your password, card details or one-time codes.
+
+
+## Files (20 top-level entries)
+
+`.editorconfig` · `.gitattributes` · `.github` · `.gitignore` · `404.html` · `API.md` · `BRANCH-PROTECTION.md` · `CHANGELOG.md` · `CODE_OF_CONDUCT.md` · `CODEOWNERS` · `config.example.json` · `CONTRIBUTING.md` · `index.html` · `LICENSE` · `overlays.html` · `PRIVACY.md` · `README.md` · `SECURITY.md` · `SUPPORT.md` · `test.js`
+
+The app/demo files are the starting point; the support, privacy, security, licence, changelog and GitHub permission files explain the honest demo/starter limits and how to get help. Ask first / pull request only / only moelzy merges; never send passwords, card details or one-time codes. Where a subscription is shown, pay only through the official Stripe checkout link in this README (PayPal only once the owner confirms it is live).
+
+## Support
+
+See `SUPPORT.md` for how to get help, the honest demo/starter limits, and the permission-only contribution rules (ask first, pull request only, only moelzy merges).
+
+See `PRIVACY.md` for what stays on your device, the external checkout/link rules, and the honest demo/starter limits (ask first, pull request only, only moelzy merges).
+
+
+## Package picture
+
+Xgo Stream Overlay Pack uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: A single-file HTML demo (overlays.html) of Aussie-themed stream overlays, alerts and panels for Twitch,….
